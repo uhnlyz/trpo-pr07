@@ -1,0 +1,1 @@
+<section class="hero"><h1>О магазине</h1><p><?= htmlspecialchars($tagline, ENT_QUOTES, 'UTF-8') ?></p></section><section class="panel"><h2>Особенности</h2><?php foreach ($benefits as $benefit): ?><p><?= htmlspecialchars($benefit, ENT_QUOTES, 'UTF-8') ?></p><?php endforeach; ?></section>

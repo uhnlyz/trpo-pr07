@@ -1,7 +1,7 @@
 <section class="hero">
-    <div class="eyebrow">МАГАЗИН НАСТОЛЬНЫХ ИГР</div>
-    <h1><?= htmlspecialchars($shop_name ?? 'Настольная', ENT_QUOTES, 'UTF-8') ?></h1>
-    <p><?= htmlspecialchars($description ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+    <div class="eyebrow">УЧЕБНЫЙ МАГАЗИН</div>
+    <h1><?= htmlspecialchars($store_name ?? 'Учебный магазин', ENT_QUOTES, 'UTF-8') ?></h1>
+    <p><?= htmlspecialchars($tagline ?? '', ENT_QUOTES, 'UTF-8') ?></p>
     <a class="button" href="/catalog">Перейти в каталог</a>
 </section>
 <section class="panel">

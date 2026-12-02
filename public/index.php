@@ -12,7 +12,7 @@ try {
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     $route = $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $path);
 
-    if ($route === null) {
+    if ($route === null || $route[0] === 'ErrorController') {
         http_response_code(404);
         $title = 'Страница не найдена';
         ob_start();
@@ -30,8 +30,8 @@ try {
             );
             $controller = new HomeController($pageData);
             $data = $controller->$action();
-            $viewFile = $root . '/views/home/index.php';
-            $title = (string) ($data['shop_name'] ?? 'Главная');
+            $viewFile = $root . ($action === 'about' ? '/views/home/about.php' : '/views/home/index.php');
+            $title = (string) ($data['title'] ?? $data['store_name'] ?? 'Главная');
         } elseif ($controllerName === 'CatalogController') {
             $controller = new CatalogController();
             $data = $controller->$action();

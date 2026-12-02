@@ -11,4 +11,8 @@ final class HomeController
     {
         return $this->pageData;
     }
+    public function about(): array
+    {
+        return $this->pageData + ['title' => 'О магазине'];
+    }
 }
